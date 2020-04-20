@@ -32,7 +32,7 @@ cd $SST-CORE-PATH
 sh autogen.sh
 mkdir build
 cd build
-../configure --prefix=$SST-CORE-INSTALL MPICC=/opt/local/bin/mpicc-openmpi-mp MPICXX=/opt/local/bin/mpicxx-openmpi-mp CC=/usr/bin/gcc CXX=/usr/bin/g++```
+../configure --prefix=$SST-CORE-INSTALL MPICC=/opt/local/bin/mpicc-openmpi-mp MPICXX=/opt/local/bin/mpicxx-openmpi-mp CC=/usr/bin/gcc CXX=/usr/bin/g++
 make
 make install
 ```
@@ -49,7 +49,7 @@ cd $SST-MACRO-PATH
 sh autogen.sh
 mkdir build
 cd build
-../configure --prefix=$SST-MACRO-INSTALL --with-vtk=$VTK-INSTALL --enable-vtk=8.1  --with-sst-core=$SST-CORE-INSTAL  MPICC=/opt/local/bin/mpicc-openmpi-mp MPICXX=/opt/local/bin/mpicxx-openmpi-mp CC=/usr/bin/gcc CXX=/usr/bin/g++```
+../configure --prefix=$SST-MACRO-INSTALL --with-vtk=$VTK-INSTALL --enable-vtk=8.1  --with-sst-core=$SST-CORE-INSTAL  MPICC=/opt/local/bin/mpicc-openmpi-mp MPICXX=/opt/local/bin/mpicxx-openmpi-mp CC=/usr/bin/gcc CXX=/usr/bin/g++
 make
 make check
 make install
