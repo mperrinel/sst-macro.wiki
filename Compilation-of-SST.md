@@ -34,9 +34,7 @@ mkdir build
 cd build
 ../configure --prefix=$SST-CORE-INSTALL MPICC=/opt/local/bin/mpicc-openmpi-mp MPICXX=/opt/local/bin/mpicxx-openmpi-mp CC=/usr/bin/gcc CXX=/usr/bin/g++```
 make
-make check
 make install
-make install-check
 ```
 
 
@@ -55,5 +53,5 @@ cd build
 make
 make check
 make install
-make install-check
+make installcheck
 ```
