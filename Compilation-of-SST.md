@@ -17,10 +17,12 @@ sst-macro can be compiled with different options provided at the configuration s
 
 ## Compilation of vtk
 TODO
+
 Let's assume that $VTK-INSTALL is the path where you have installed VTK
 
 ## Compilation of sst-core
 TODO
+
 Let's assume that $SST-CORE-INSTALL is the path where you have installed VTK
 
 ## Compilation of sst-macro
