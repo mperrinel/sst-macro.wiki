@@ -23,7 +23,7 @@ TODO
 Let's assume that $VTK-INSTALL is the path where you have installed VTK
 
 ## Compilation of sst-core
-Clone the [source](https://github.com/mperrinel/sst-core.git) and checkout the to the **devel** branch.
+Clone the [source](https://github.com/mperrinel/sst-core.git) and checkout the **devel** branch.
 Let's assume that $SST-CORE-PATH is the sst-core source path and $SST-CORE-INSTALL is sst-core install path.
 
 Open a terminal on the set-source directory and follow these compilation steps:
@@ -42,6 +42,8 @@ make install-check
 
 ## Compilation of sst-macro
 The configuration here is done with an external sst-core and VTK 8.1.1.
+
+Clone the [source](https://github.com/mperrinel/sst-macro.git) and checkout the **devel** branch.
 Let's assume that $SST-MACRO-PATH is the sst-macro source path and $SST-MACRO-INSTALL is sst-macro install path.
 
 ```
