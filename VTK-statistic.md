@@ -4,8 +4,8 @@ The VTK statistics aims to collect the traffic intensity of all components and p
 # Architecture
 The VTK statistic is developed as a part of the statistics module of sst-core.
 It is composed of two mains classes :
-vtk_stats : Collect the traffic intensity during the simulation.
-StatisticOutputEXODUS : Output the traffic intensity collected in an exodus file.
+* vtk_stats : Collect the traffic intensity during the simulation.
+* StatisticOutputEXODUS : Output the traffic intensity collected in an exodus file.
 
 ## StatVTK
 The vtk_stats inherits from the MultiStatistic templated class.
