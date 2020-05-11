@@ -32,5 +32,14 @@ A traffic_event is created using the time, port and intensity parameters. Its st
 
 
 ## statouputexodus
-The StatisticOutputEXODUS inherits from the StatisticOutput templated class.
-TODO
+The StatisticOutputEXODUS inherits from the StatisticOutput templated class : 
+```
+class StatisticOutputEXODUS : public StatisticOutput
+```
+
+The method output aims to fill the output exodus file : 
+```
+void output(StatisticBase* statistic, bool endOfSimFlag) override;
+```
+For the StatVTK case, it is not possible to fill it partially like it is done for other rows/columns output formats. That's why, the parameter `endOfSimFlag` is used to fill the file once at the end of the simulation.
+TODO: How the exodus file is filled (using VTK)
