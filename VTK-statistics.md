@@ -8,8 +8,29 @@ It is composed of two mains classes :
 * StatisticOutputEXODUS : Output the traffic intensity collected in an exodus file.
 
 ## StatVTK
-The StatVTK inherits from the MultiStatistic templated class.
-TODO
+The StatVTK inherits from the MultiStatistic templated class and is defined in the vtk_stats.h header file:
+```
+class StatVTK : public MultiStatistic<uint64_t, int, double>
+```
+It is important to remind that MultiStatistic is simply a Statistic which take a tuple as templated parameters:
+```
+template <class... Args>
+using MultiStatistic = Statistic<std::tuple<Args...>>;
+```
+So here `MultiStatistic<uint64_t, int, double>` is the same as `Statistic<std::tuple<uint64_t, int, double>>`
+
+StatVTK need three parameters for the collection : 
+* The time of the event collected (uint64_t)
+* The port number of the component (int)
+* The value of the intensity collected (double)
+
+The collection is done through the method : 
+```
+void addData_impl(uint64_t time, int port, double intensity);
+```
+The StatVTK class is defined in the vtk_stats.h file.
+
+
 
 ## statouputexodus
 The StatisticOutputEXODUS inherits from the StatisticOutput templated class.
