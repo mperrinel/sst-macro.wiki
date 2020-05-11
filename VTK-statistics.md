@@ -31,7 +31,7 @@ void addData_impl(uint64_t time, int port, double intensity);
 A traffic_event is created using the time, port and intensity parameters. Its structure is very simple since it contains only a concatenation of these parameters. Once the traffic_event is created, it is inserted into a traffic_event_map.
 
 
-## statouputexodus
+## StatisticOutputEXODUS
 The StatisticOutputEXODUS inherits from the StatisticOutput templated class : 
 ```
 class StatisticOutputEXODUS : public StatisticOutput
