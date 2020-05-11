@@ -28,8 +28,7 @@ The collection is done through the method :
 ```
 void addData_impl(uint64_t time, int port, double intensity);
 ```
-The StatVTK class is defined in the vtk_stats.h file.
-
+A traffic_event is created using the time, port and intensity parameters. Its structure is very simple since it contains only a concatenation of these parameters. Once the traffic_event is created, it is inserted into a traffic_event_map.
 
 
 ## statouputexodus
