@@ -17,7 +17,7 @@ It is important to remind that MultiStatistic is simply a Statistic which take a
 template <class... Args>
 using MultiStatistic = Statistic<std::tuple<Args...>>;
 ```
-So a `MultiStatistic<uint64_t, int, double>` is the same as `Statistic<std::tuple<uint64_t, int, double>>`
+So a `MultiStatistic<uint64_t, int, double>` is the same as a `Statistic<std::tuple<uint64_t, int, double>>`
 
 StatVTK need three parameters for the collection : 
 * The time of the event collected (uint64_t)
