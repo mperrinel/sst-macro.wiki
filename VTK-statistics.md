@@ -42,4 +42,5 @@ The method output aims to fill the output exodus file :
 void output(StatisticBase* statistic, bool endOfSimFlag) override;
 ```
 For the StatVTK case, it is not possible to fill it partially like it is done for other rows/columns output formats. That's why, the parameter `endOfSimFlag` is used to fill the file once at the end of the simulation.
+
 TODO: How the exodus file is filled (using VTK)
