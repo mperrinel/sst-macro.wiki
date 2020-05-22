@@ -52,10 +52,21 @@ For the StatVTK case, it is not possible to fill it partially like it is done fo
 
 If the architecture contains 12 switches and a switch contains 14 ports, that means the _output_ method with the parameter `endOfSimFlag` set to _True_ will be called 12 * 14 = 168 times. Each of these times, the m_traffic_progress_map is increased using the current statistic _traffic_event_map_.
 
-Finally, the _endOfSimulation_ method aims to generate the exodus file using the  _traffic_event_map_ and the topology of the components.
+Finally, the _endOfSimulation_ method aims to generate the exodus file using the  _traffic_event_map_ and the topology of the component.
 
 TODO: How the exodus file is filled (using VTK)
 
-# How to use it
+# How to enable the statistic in a Python file parameters
+The way that the VTK statistic can be enable is the same as for others [statistics](http://sst-simulator.org/SSTPages/SSTDeveloperSSTStatisticsAPI/)
 
-TODO: How to enable it with a Python file
+For instance, the end of the Python parameter file should contains : 
+```
+sst.enableStatisticForComponentType("macro.snappr_switch",'traffic_intensity',{"type":"sst.StatVTK"})
+sst.setStatisticOutput("sst.statisticoutputexodus")
+```
+
+In this example, the _sst.StatVTK_ will be activated for the _macro.snappr_switch_ component and uses the _traffic_intensity_ registered by the some compatible components to do the collection.
+
+More details about how _traffic_intensity_ is registered are available [here](https://github.com/mperrinel/sst-macro/wiki/How-to-make-a-component-compatible-with-StatVTK).
+
+
