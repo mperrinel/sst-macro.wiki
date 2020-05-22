@@ -19,7 +19,7 @@ using MultiStatistic = Statistic<std::tuple<Args...>>;
 ```
 So a `MultiStatistic<uint64_t, int, double>` is the same as a `Statistic<std::tuple<uint64_t, int, double>>`
 
-StatVTK need three parameters for the collection : 
+StatVTK needs three parameters for the collection : 
 * The time of the event collected (uint64_t)
 * The port number of the component (int)
 * The value of the intensity collected (double)
@@ -35,14 +35,24 @@ A traffic_event is created using the time, port and intensity parameters. Its st
 The StatisticOutputEXODUS inherits from the StatisticOutput templated class : 
 ```
 class StatisticOutputEXODUS : public StatisticOutput
-```
 
-The method output aims to fill the output exodus file : 
-```
+public:
+...
 void output(StatisticBase* statistic, bool endOfSimFlag) override;
-```
-For the StatVTK case, it is not possible to fill it partially like it is done for other rows/columns output formats. That's why, the parameter `endOfSimFlag` is used to fill the file once at the end of the simulation.
+void endOfSimulation() override;
+...
 
+private:
+std::multimap<uint64_t, traffic_event> m_traffic_progress_map;
+```
+
+The _output_ method aims to concatenate all of the statistic _traffic_event_map_  into the _m_traffic_progress_map_ of the class : 
+
+For the StatVTK case, it is not possible to fill it partially like it is done for other rows/columns output formats. That's why, the file is filled once at the end of the simulation.
+
+If the architecture contains 12 switches and a switch contains 14 ports, that means the _output_ method with the parameter `endOfSimFlag` set to _True_ will be called 12 * 14 = 168 times. Each of these times, the m_traffic_progress_map is increased using the current statistic _traffic_event_map_.
+
+Finally, the _endOfSimulation_ method aims to generate the exodus file.
 TODO: How the exodus file is filled (using VTK)
 
 # How to use it
