@@ -52,7 +52,8 @@ For the StatVTK case, it is not possible to fill it partially like it is done fo
 
 If the architecture contains 12 switches and a switch contains 14 ports, that means the _output_ method with the parameter `endOfSimFlag` set to _True_ will be called 12 * 14 = 168 times. Each of these times, the m_traffic_progress_map is increased using the current statistic _traffic_event_map_.
 
-Finally, the _endOfSimulation_ method aims to generate the exodus file.
+Finally, the _endOfSimulation_ method aims to generate the exodus file using the  _traffic_event_map_ and the topology of the components.
+
 TODO: How the exodus file is filled (using VTK)
 
 # How to use it
