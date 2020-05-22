@@ -56,10 +56,10 @@ Finally, the _endOfSimulation_ method aims to generate the exodus file using the
 
 TODO: How the exodus file is filled (using VTK)
 
-# How to enable the statistic in a Python file parameters
+# How to enable the statistic in a python parameters file
 The way that the VTK statistic can be enable is the same as for others [statistics](http://sst-simulator.org/SSTPages/SSTDeveloperSSTStatisticsAPI/)
 
-For instance, the end of the Python parameter file should contains : 
+For instance, the end of the python parameters file should contains : 
 ```
 sst.enableStatisticForComponentType("macro.snappr_switch",'traffic_intensity',{"type":"sst.StatVTK"})
 sst.setStatisticOutput("sst.statisticoutputexodus")
