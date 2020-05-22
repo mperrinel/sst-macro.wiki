@@ -12,12 +12,12 @@ The StatVTK inherits from the MultiStatistic templated class and is defined in t
 ```
 class StatVTK : public MultiStatistic<uint64_t, int, double>
 ```
-It is important to remind that MultiStatistic is simply a Statistic which take a tuple as templated parameters:
+It is important to remind that MultiStatistic is simply a Statistic which takes a tuple as templated parameters:
 ```
 template <class... Args>
 using MultiStatistic = Statistic<std::tuple<Args...>>;
 ```
-So a `MultiStatistic<uint64_t, int, double>` is the same as a `Statistic<std::tuple<uint64_t, int, double>>`
+As a result, `MultiStatistic<uint64_t, int, double>` is the same as a `Statistic<std::tuple<uint64_t, int, double>>`
 
 StatVTK needs three parameters for the collection : 
 * The time of the event collected (uint64_t)
