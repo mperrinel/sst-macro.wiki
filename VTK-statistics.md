@@ -65,7 +65,7 @@ sst.enableStatisticForComponentType("macro.snappr_switch",'traffic_intensity',{"
 sst.setStatisticOutput("sst.statisticoutputexodus")
 ```
 
-In this example, the _sst.StatVTK_ will be activated for the _macro.snappr_switch_ component and uses the _traffic_intensity_ registered by the some compatible components to do the collection.
+In this example, the _sst.StatVTK_ will be activated for the _macro.snappr_switch_ component and uses the _traffic_intensity_ registered by the some compatible components to do the collection. The _sst.statisticoutputexodus_ activates the _exodus_ output.
 
 More details about how _traffic_intensity_ is registered are available [here](https://github.com/mperrinel/sst-macro/wiki/How-to-make-a-component-compatible-with-StatVTK).
 
